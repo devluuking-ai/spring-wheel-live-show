@@ -1,54 +1,28 @@
-SPRING WHEEL V5 — RENDER DEPLOYMENT
-====================================
+SPRING WHEEL V5.2 — TIKTOK LIVE CONNECTION FIX
+==============================================
 
-ဒီ package ကို Render Web Service အဖြစ် deploy လုပ်ရန် ပြင်ဆင်ထားသည်။
+ဒီ Version သည် ယခင် V5.1 မှာ TikTok connection error ကို generic "disconnected" စာသားဖြင့် ဖုံးသွားသော bug ကို ပြင်ထားသည်။ TikTokLive 7.0.1 API နှင့် ကိုက်ညီအောင် update လုပ်ထားပြီး ConnectEvent / DisconnectEvent ကို status ပြရန် အသုံးပြုသည်။ Connection error အမှန်ကို UI နှင့် Render Logs တွင် ပြသမည်။
 
-ဖိုင်များ
-- server.py: FastAPI + Edge TTS + TikTok LIVE bridge
-- tiktok_live_spring_wheel_16color_v2.html: Game UI
-- requirements.txt: Python dependencies
-- .python-version: Python 3.11.11 (Render build runtime)
-- render.yaml: Render Blueprint (Free plan; page ဖွင့်ထားချိန် keep-alive)
+DEPLOY UPDATE
+1. ဒီ ZIP ကို Extract လုပ်ပါ။
+2. GitHub repository ထဲရှိ ဖိုင်ဟောင်းများကို ဒီ Version ထဲရှိ ဖိုင်များဖြင့် အစားထိုးပါ။
+3. .python-version, requirements.txt, render.yaml, server.py, HTML အားလုံးကို commit/push လုပ်ပါ။
+4. Render Dashboard > သင့် Service > Manual Deploy > Deploy latest commit ကိုနှိပ်ပါ။
+5. Deploy ပြီးရင် Browser မှာ website ကို refresh လုပ်ပါ။
+6. Settings > TikTok LIVE username မှာ username သာထည့်ပါ (ဥပမာ aicreater999; @ မပါလည်းရသည်)။
+7. Stream ကို အခြားဖုန်း/အကောင့်မှ public အဖြစ် LIVE လွှင့်ထားစဉ် Connect နှိပ်ပါ။
+8. Status က "Connected to @username LIVE" ဖြစ်မှ event လက်ခံနိုင်မည်။
 
-DEPLOY (ဖုန်း Browser မှလည်း လုပ်နိုင်သည်)
-1. ZIP ကို Extract လုပ်ပါ။
-2. GitHub တွင် repository အသစ်တစ်ခု ဖန်တီးပါ။
-3. ဒီဖိုင်အားလုံးကို repository root ထဲ Upload လုပ်ပြီး commit လုပ်ပါ။ .python-version ကိုပါ ထည့်ပါ။
-4. https://dashboard.render.com/ သို့ဝင်ပါ။
-5. New > Blueprint ကိုရွေးပြီး GitHub repository ကိုချိတ်ပါ။
-6. render.yaml ကိုဖတ်ပြီး Spring Wheel service ကို create လုပ်ပါ။
-7. Deploy ပြီးပါက Render ကပေးသော https://....onrender.com URL ကိုဖွင့်ပါ။
-8. Settings ထဲတွင် TikTok LIVE username ထည့်ပြီး Connect လုပ်ပါ။
+DIAGNOSTICS
+- GET /healthz : Render service health.
+- GET /api/live-status : TikTok connection status နှင့် နောက်ဆုံး error.
+- Render Dashboard > Service > Logs တွင် "TikTok LIVE connection failed" ကို ရှာပါ။
+- "User not found / room not found" ဖြစ်လျှင် username မှန်/အကောင့် LIVE လွှင့်နေမှု စစ်ပါ။
+- CAPTCHA, access denied, signature, websocket, rate-limit စသည့် error ဖြစ်လျှင် TikTok က third-party connection ကို တားဆီးခြင်း သို့မဟုတ် library/signature provider ကန့်သတ်ချက် ဖြစ်နိုင်သည်။
+- Game page သည် WebSocket /ws ကို ချိတ်ပြီးမှ event များကို board သို့ပို့နိုင်သည်။
 
-Manual Web Service လုပ်လိုပါက
-- Runtime: Python 3
-- Build Command: pip install -r requirements.txt
-- Start Command: uvicorn server:app --host 0.0.0.0 --port $PORT
-- Health Check Path: /healthz
-- Instance plan: Free (အမြဲမအိပ်စေလိုပါက paid plan သို့ upgrade လုပ်နိုင်သည်)
+IMPORTANT
+TikTokLive သည် unofficial reverse-engineered client ဖြစ်ပြီး TikTok ၏ official API မဟုတ်ပါ။ TikTok protocol, account privacy, region, room availability, rate limits သို့မဟုတ် third-party signing service အပေါ်မူတည်၍ မချိတ်နိုင်သည့်အချိန်များ ရှိနိုင်သည်။ အမြဲအလုပ်လုပ်မည်ဟု အာမမခံနိုင်ပါ။ Production-grade integration အတွက် official/authorized provider ကို အသုံးပြုပါ။ Password သို့မဟုတ် session cookie ကို မထည့်ပါနှင့်။
 
-SLEEP / ALWAYS-ON
-- Render Free Web Service သည် 15 မိနစ် inbound HTTP request သို့မဟုတ် inbound WebSocket message မရှိလျှင် spin down ဖြစ်သည်။
-- ဒီ Game က Browser မှာဖွင့်ထားချိန် WebSocket ping ကို 30 စက္ကန့်တစ်ကြိမ် ပို့သည်။ Free service ကို ဖွင့်ထားသော browser session ရှိနေချိန် active ထားရန် အထောက်အကူဖြစ်သည်။
-- သို့သော် browser ပိတ်ထားလျှင် ping မရှိတော့ပါ။ Free plan ကို အမြဲနိုးနေစေရန် အာမမခံနိုင်ပါ။
-- render.yaml တွင် plan: free သတ်မှတ်ထားသည်။ အမြဲတမ်း run နေစေလိုပါက paid plan သို့ upgrade လုပ်ပါ — paid instance များသည် idle ဖြစ်သော်လည်း spin down မဖြစ်ပါ။
-
-မှတ်ချက်
-- TikTokLive သည် unofficial third-party library ဖြစ်ပြီး TikTok protocol ပြောင်းလဲမှုကြောင့် တစ်ခါတစ်ရံ မချိတ်နိုင်ပါ။ Password သို့မဟုတ် session cookie မထည့်ပါနှင့်။
-- Edge TTS အတွက် Internet လိုအပ်သည်။
-- Render Free filesystem သည် ephemeral ဖြစ်သည်။ ဒီ app က TTS MP3 ကို temporary file အဖြစ်သာ ဖန်တီးပြီး ပြီးလျှင်ဖျက်သည်။
-
-
-RENDER FREE KEEP-ALIVE (V5.1)
------------------------------
-- The game page sends an HTTP GET request to /healthz immediately, then every 10 minutes.
-- The existing WebSocket heartbeat sends an inbound "ping" message every 30 seconds.
-- Render's current Free web-service policy counts inbound HTTP requests and inbound
-  WebSocket messages from existing connections as activity; idle spin-down occurs
-  after 15 minutes without either kind of inbound traffic.
-- Keep the game page open and connected for these browser-side keep-alive requests to run.
-  If you close the page, the phone/browser suspends it, the network drops, or Render
-  restarts the instance, this cannot guarantee continuous uptime. The first request
-  after a sleep may take about a minute while Render starts the service.
-- Free instances can still be restarted by Render and have monthly usage limits.
-  This is a best-effort keep-awake helper, not an Always-On guarantee.
+RENDER FREE
+Free instance သည် idle policy / usage limits / restart များ ရှိနိုင်သည်။ Browser page ဖွင့်ထားပြီး heartbeat ပို့နေခြင်းက best-effort သာဖြစ်ပြီး uptime guarantee မဟုတ်ပါ။
