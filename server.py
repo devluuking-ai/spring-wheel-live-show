@@ -52,7 +52,7 @@ async def broadcast(payload: dict[str, Any]) -> None:
 
 @app.get("/healthz")
 async def healthz():
-    return {"ok": True, "service": "spring-wheel-live-bridge"}
+    return {"ok": True, "service": "spring-wheel-live-bridge", "version": "5.2"}
 
 
 @app.get("/api/live-status")
