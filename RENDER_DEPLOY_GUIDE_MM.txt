@@ -8,7 +8,7 @@ SPRING WHEEL V5 — RENDER DEPLOYMENT
 - tiktok_live_spring_wheel_16color_v2.html: Game UI
 - requirements.txt: Python dependencies
 - .python-version: Python 3.11.11 (Render build runtime)
-- render.yaml: Render Blueprint (Free plan; 15 မိနစ် idle ဖြစ်လျှင် spin down)
+- render.yaml: Render Blueprint (Free plan; page ဖွင့်ထားချိန် keep-alive)
 
 DEPLOY (ဖုန်း Browser မှလည်း လုပ်နိုင်သည်)
 1. ZIP ကို Extract လုပ်ပါ။
@@ -25,7 +25,7 @@ Manual Web Service လုပ်လိုပါက
 - Build Command: pip install -r requirements.txt
 - Start Command: uvicorn server:app --host 0.0.0.0 --port $PORT
 - Health Check Path: /healthz
-- Instance plan: Free (မအိပ်စေလိုပါက paid plan သို့ upgrade လုပ်နိုင်သည်)
+- Instance plan: Free (အမြဲမအိပ်စေလိုပါက paid plan သို့ upgrade လုပ်နိုင်သည်)
 
 SLEEP / ALWAYS-ON
 - Render Free Web Service သည် 15 မိနစ် inbound HTTP request သို့မဟုတ် inbound WebSocket message မရှိလျှင် spin down ဖြစ်သည်။
@@ -37,3 +37,18 @@ SLEEP / ALWAYS-ON
 - TikTokLive သည် unofficial third-party library ဖြစ်ပြီး TikTok protocol ပြောင်းလဲမှုကြောင့် တစ်ခါတစ်ရံ မချိတ်နိုင်ပါ။ Password သို့မဟုတ် session cookie မထည့်ပါနှင့်။
 - Edge TTS အတွက် Internet လိုအပ်သည်။
 - Render Free filesystem သည် ephemeral ဖြစ်သည်။ ဒီ app က TTS MP3 ကို temporary file အဖြစ်သာ ဖန်တီးပြီး ပြီးလျှင်ဖျက်သည်။
+
+
+RENDER FREE KEEP-ALIVE (V5.1)
+-----------------------------
+- The game page sends an HTTP GET request to /healthz immediately, then every 10 minutes.
+- The existing WebSocket heartbeat sends an inbound "ping" message every 30 seconds.
+- Render's current Free web-service policy counts inbound HTTP requests and inbound
+  WebSocket messages from existing connections as activity; idle spin-down occurs
+  after 15 minutes without either kind of inbound traffic.
+- Keep the game page open and connected for these browser-side keep-alive requests to run.
+  If you close the page, the phone/browser suspends it, the network drops, or Render
+  restarts the instance, this cannot guarantee continuous uptime. The first request
+  after a sleep may take about a minute while Render starts the service.
+- Free instances can still be restarted by Render and have monthly usage limits.
+  This is a best-effort keep-awake helper, not an Always-On guarantee.

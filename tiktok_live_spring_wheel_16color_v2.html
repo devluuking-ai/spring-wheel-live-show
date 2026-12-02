@@ -427,6 +427,23 @@ $('connectLive').addEventListener('click',async()=>{
 $('disconnectLive').addEventListener('click',async()=>{try{await fetch('/disconnect',{method:'POST'});setConnectionStatus('TikTok LIVE disconnected');}catch(e){setConnectionStatus('Backend not available');}});
 connectEventSocket();
 
+// Render Free keep-awake fallback: send a real inbound HTTP request every 10 minutes.
+// The WebSocket heartbeat above also sends an inbound message every 30 seconds.
+// This only runs while this game page is open; it cannot keep a closed browser awake.
+async function renderKeepAlive(){
+ try{
+  const r=await fetch('/healthz?source=game-page&t='+Date.now(),{method:'GET',cache:'no-store'});
+  if(!r.ok)throw new Error('health check '+r.status);
+  const d=await r.json();
+  if(d.ok)setConnectionStatus('Render connected • keep-alive active');
+ }catch(e){
+  setConnectionStatus('Render waking/reconnecting…');
+ }
+}
+renderKeepAlive();
+window.setInterval(renderKeepAlive,10*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderKeepAlive();});
+
 /*
  SHStream event bridge (must be connected in SHStream's event/action settings):
  window.SpringWheel.onComment({username:"Viewer", comment:"BLUE"});
