@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b27">
+<title>TikTok LIVE Spring Wheel Color Game</title>
+<style>
+:root{--gold:#ffd85e;--panel:#11183f;--line:#6b79ff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#070a20;color:#fff;font-family:system-ui,-apple-system,"Noto Sans Myanmar",Arial,sans-serif}
+body{display:flex;justify-content:center;align-items:stretch;min-height:100svh;overflow:hidden}
+.app{width:100vw;height:100svh;height:100dvh;min-height:0;aspect-ratio:9/16;overflow-y:auto;overflow-x:hidden;position:relative;display:flex;flex-direction:column;gap:clamp(3px,.65vh,7px);padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% 18%,#ffe9f2 0,#f7cfe5 35%,#e9c8ed 65%,#d6b9e9 100%);border:0;box-shadow:none}
+header{text-align:center;flex:0 0 auto;padding-top:2px}
+h1{font-size:clamp(15px,4.1vw,25px);line-height:1.06;margin:1px 0 2px;color:#ffe678;text-shadow:0 2px 0 #8b3500,0 0 13px #ffae25;font-weight:1000}
+.sub{font-size:clamp(8px,2.2vw,12px);color:#dbe4ff;font-weight:800}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:5px;align-items:center;flex:1 1 auto;min-height:0;position:relative}
+.wheel-wrap{width:min(100%,100%);max-width:min(44vh,48vw);aspect-ratio:1;position:relative;margin:0 auto;filter:drop-shadow(0 5px 7px #000a);min-width:0;grid-column:2;grid-row:1;justify-self:center;align-self:center;z-index:4}
+.rim{position:absolute;inset:0;padding:2.5%;border-radius:50%;background:linear-gradient(135deg,#fff4a6,#db8a0a 25%,#fff1a0 48%,#8f4000 68%,#ffe16a);box-shadow:inset 0 0 0 3px #fff6b5,0 0 0 2px #763b00,0 0 14px #ffcb48aa}
+.wheel{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid #fff1a5;transform:rotate(0deg);background:conic-gradient(from -11.25deg,#ff303b 0deg 22.5deg,#ff8528 22.5deg 45deg,#ffe13a 45deg 67.5deg,#50df43 67.5deg 90deg,#13cdbd 90deg 112.5deg,#2382ff 112.5deg 135deg,#803cff 135deg 157.5deg,#ec3bb8 157.5deg 180deg,#ff303b 180deg 202.5deg,#ff8528 202.5deg 225deg,#ffe13a 225deg 247.5deg,#50df43 247.5deg 270deg,#13cdbd 270deg 292.5deg,#2382ff 292.5deg 315deg,#803cff 315deg 337.5deg,#ec3bb8 337.5deg 360deg)}
+.wheel:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -11.25deg,transparent 0deg 21.8deg,#fff 21.8deg 22.5deg);opacity:.95;z-index:1;pointer-events:none}
+.sector{position:absolute;z-index:2;left:50%;top:50%;width:21%;height:22%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:1000;text-align:center;pointer-events:none}
+.sector .ball{font-size:clamp(13px,3.6vw,21px);line-height:1;filter:drop-shadow(0 2px 3px #000);text-shadow:0 2px 3px #000,0 0 5px #000,0 1px 0 #000}
+.sector.message .ball{font-size:clamp(9px,2.5vw,14px);max-width:100%;padding:3px;border-radius:5px;background:#111b3ee8;color:#fff;white-space:normal;text-shadow:0 2px 2px #000,0 0 4px #000;box-shadow:0 2px 5px #0009}
+.sector.message .mult{display:none}
+.sector .mult{font-size:clamp(10px,2.9vw,15px);line-height:1.1;letter-spacing:-.3px;color:#fff;background:#080b20e8;border:1px solid #fff9;border-radius:5px;padding:1px 3px;text-shadow:0 2px 3px #000,0 0 4px #000;box-shadow:0 2px 4px #000}
+.sector.message .ball{font-size:clamp(9px,2.5vw,14px);max-width:100%;padding:3px;border-radius:5px;background:#111b3ee8;color:#fff;white-space:normal;text-shadow:0 2px 2px #000,0 0 4px #000;box-shadow:0 2px 5px #0009}
+.sector.message .mult{display:none}
+.pointer{position:absolute;z-index:8;top:-2%;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:0;border-top:34px solid #ff303b;filter:drop-shadow(0 3px 2px #000)}
+.pointer:after{content:"";position:absolute;left:-8px;top:-33px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:19px solid #fff0a2}
+.hub{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:28%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 35% 25%,#fff2fb,#f6b7dc 37%,#a15bba 73%,#65306f);border:4px solid #ffdf69;box-shadow:0 0 0 3px #763700,0 0 17px #ffcd49}
+.hub .centerball{font-size:clamp(23px,6vw,38px);line-height:1;filter:drop-shadow(0 2px 3px #000)}
+.spring{width:40%;height:27%;margin-top:-2px;border:2px solid #ffe78b;border-radius:35%;background:repeating-linear-gradient(to bottom,transparent 0 13%,#fff7b0 14%,#ffb300 25%,#773300 34%,#fff0a0 43%,transparent 48%);filter:drop-shadow(0 2px 3px #3a1600)}
+.sideboards{display:none}
+.glass-board{min-width:0;max-height:100%;height:100%;overflow:hidden;border:1px solid #a8b7ff8c;border-radius:9px;background:#7e5b9b26;backdrop-filter:blur(5px);box-shadow:inset 0 0 13px #b9caff16,0 0 8px #0005;padding:5px 4px}
+.live-board,.win-board{display:flex;flex-direction:column;min-height:0;align-self:stretch;justify-content:center}.live-board{grid-column:1;grid-row:1}.win-board{grid-column:3;grid-row:1}
+.glass-title{font-size:clamp(8px,2.15vw,12px);font-weight:1000;color:#ffe77a;line-height:1.15;margin-bottom:4px;text-align:center;overflow-wrap:anywhere}
+.board-list{display:grid;gap:3px;overflow:auto;max-height:100%;scrollbar-width:thin}
+.board-row{display:flex;flex-direction:column;gap:1px;border-left:2px solid var(--c,#fff);background:#73518b30;border-radius:4px;padding:3px;font-size:clamp(7px,1.8vw,10px);line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.board-row strong{font-size:clamp(7px,1.9vw,10px);white-space:normal;overflow-wrap:anywhere}
+.board-row span{color:#f9e9ad;overflow-wrap:anywhere}
+.empty{font-size:clamp(7px,1.7vw,9px);color:#d4dcff;text-align:center;line-height:1.3}
+.controls{display:grid;grid-template-columns:.8fr 1.5fr .8fr;gap:6px;flex:0 0 auto}
+button{font:inherit;color:#fff;border:1px solid #9ba5ff;border-radius:9px;background:linear-gradient(145deg,#bc79dc,#8654b9);font-weight:900;cursor:pointer;box-shadow:0 3px 0 #100c3d,0 5px 9px #0006;padding:6px 3px;min-width:0}
+button:disabled{opacity:.55;cursor:wait}
+#spin{font-size:clamp(15px,4.3vw,24px);background:linear-gradient(#ff8bb6,#e74685 65%,#a92c64);border:2px solid #ffc2a5;box-shadow:0 4px 0 #760020,0 0 13px #ff4b73aa}
+#spin:active,button:active{transform:translateY(2px)}
+.smallbtn{font-size:clamp(9px,2.3vw,13px)}
+.status{flex:0 0 auto;text-align:center;padding:4px;border-radius:8px;background:#f1d7eb;border:1px solid #c28bd6;color:#653c7d;font-size:clamp(9px,2.35vw,13px);font-weight:900;min-height:26px}
+.winner-toast{position:absolute;z-index:30;left:7%;right:7%;top:38%;transform:translateY(-50%) scale(.96);padding:12px 10px;text-align:center;border:2px solid #ffe879;border-radius:16px;background:#100d32ee;box-shadow:0 0 0 3px #8c45ff88,0 0 28px #ffcf44aa;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;pointer-events:none}
+.winner-toast.show{opacity:1;visibility:visible;transform:translateY(-50%) scale(1)}
+.winner-toast .winner-label{font-size:clamp(17px,4.8vw,27px);font-weight:1000;color:#ffe66c;text-shadow:0 2px 5px #000}
+.winner-toast .winner-name{font-size:clamp(16px,4.2vw,24px);font-weight:1000;margin-top:4px;text-shadow:0 2px 4px #000}
+.winner-toast .winner-detail{font-size:clamp(12px,3vw,17px);font-weight:900;margin-top:3px}
+.demo{flex:0 0 auto;border:1px dashed #7886ff;border-radius:8px;padding:5px;background:#e8c9e8}
+.demo summary{font-size:9px;color:#cbd5ff;font-weight:800;cursor:pointer}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px}
+.demo input,.demo select{width:100%;min-width:0;border-radius:6px;border:1px solid #6676c8;background:#7a4e8a;color:white;padding:5px;font-size:10px}
+.demo button{font-size:9px;padding:5px}
+.footer{text-align:center;color:#d6ddff;font-size:8px;line-height:1.3;flex:0 0 auto}
+:fullscreen .app{width:100vw;height:100dvh;max-width:none;aspect-ratio:auto;border:0}
+@media(min-width:700px){.app{max-width:620px;margin:auto}.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}.wheel-wrap{max-width:min(44vh,48vw)}.glass-board{padding:7px}.board-row{font-size:10px}}
+@media(max-height:700px){.app{gap:3px;padding-top:env(safe-area-inset-top)}.wheel-wrap{width:min(100%,44vh);max-width:44vh}.section{padding:3px}.glass-board{padding:3px}.glass-title{font-size:8px}.board-list{max-height:12vh}.demo{padding:3px}.footer{font-size:7px}}
+
+/* V3.1 layout: larger centered wheel, compact side boards at lower corners */
+.stage{display:block;flex:1 1 auto;min-height:0;position:relative;overflow:visible}
+.wheel-wrap{width:min(88vw,62vh);max-width:min(88vw,62vh);grid-column:auto;grid-row:auto;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);margin:0;z-index:3}
+.live-board,.win-board{position:absolute;bottom:2%;width:23%;height:22%;max-height:22%;min-height:0;z-index:5;padding:4px 3px;display:flex;flex-direction:column;justify-content:flex-start}
+.live-board{left:1%}.win-board{right:1%}
+.glass-title{font-size:clamp(7px,2vw,10px);margin-bottom:2px;text-shadow:0 2px 3px #34204e,0 0 5px #34204e}
+.board-list{max-height:100%;gap:2px}
+.board-row{padding:2px;font-size:7px;line-height:1.15}
+.board-row strong{font-size:7px}
+.empty{font-size:7px;line-height:1.15;text-shadow:0 1px 3px #34204e,0 0 4px #34204e}
+@media(min-width:700px){.wheel-wrap{width:min(62vh,65vw);max-width:min(62vh,65vw)}.live-board,.win-board{width:22%;height:24%;max-height:24%}}
+@media(max-height:700px){.wheel-wrap{width:min(82vw,58vh);max-width:min(82vw,58vh)}.live-board,.win-board{height:20%;max-height:20%;bottom:1%}}
+
+/* V4 controls */.customizer{flex:0 0 auto;border:1px dashed #9b70d2;border-radius:10px;padding:6px;background:#e8c9e8;color:#542b68}
+.customizer summary{font-weight:900;font-size:10px;cursor:pointer;color:#552f73}
+.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.custom-grid label{font-size:9px;font-weight:800;display:flex;flex-direction:column;gap:3px}
+.custom-grid input{width:100%;min-width:0;font:inherit;font-size:10px;padding:5px;border-radius:6px;border:1px solid #9868bd;background:#fff;color:#352047}
+.custom-grid button,.theme-row button{font-size:9px;padding:5px}
+.theme-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.avatar-overlay{position:absolute;z-index:20;left:60%;top:20%;width:78px;display:none;touch-action:none;cursor:move;text-align:center;filter:drop-shadow(0 2px 4px #0008)}
+.avatar-overlay.active{display:block}.avatar-overlay img{width:100%;height:auto;max-height:120px;object-fit:contain;border-radius:10px}.avatar-overlay .avatar-placeholder{border-radius:50%;background:#fff5;color:#542b68;border:2px dashed #a878ca;padding:14px;font-size:25px}
+.avatar-overlay .avatar-tag{font-size:9px;background:#111a3ddd;color:white;padding:2px 4px;border-radius:4px}
+
+
+/* V5: draggable boards + compact hidden settings drawer */
+.settings-toggle{position:absolute;right:9px;top:6px;z-index:60;width:36px;height:36px;padding:0;border-radius:50%;font-size:19px;background:#34234dcc;border:1px solid #ffe2ff;box-shadow:0 2px 8px #0005}
+.settings-drawer{display:none;position:absolute;z-index:55;left:8px;right:8px;top:48px;max-height:72%;overflow:auto;padding:7px;border:1px solid #e9c7f5;border-radius:12px;background:#25183cf2;backdrop-filter:blur(12px);box-shadow:0 8px 25px #0008;color:#fff}
+.settings-drawer.open{display:block}.settings-drawer .customizer{background:#f3dff4;color:#462052}.settings-drawer .demo{background:#30234d;color:#fff}.settings-drawer .demo summary{color:#ffe5ff}
+.settings-drawer .customizer details{display:block}.settings-drawer .demo details{display:block}
+.glass-title{cursor:move;touch-action:none;user-select:none}.glass-board{touch-action:pan-y}.glass-board.dragging{outline:2px solid #ffe36c;z-index:40!important;box-shadow:0 0 18px #ffe36c88}
+#connectLive,#disconnectLive{font-size:10px;padding:6px}.connection-row{display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:end}.connection-row input,.connection-row select{min-width:0;width:100%;padding:6px;border-radius:6px;border:1px solid #b88ad1}
+.tts-voice-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tts-voice-row select,.tts-voice-row input{width:100%;padding:5px;border-radius:6px}
+@media(max-width:420px){.settings-drawer{top:44px;max-height:74%}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+<button class="settings-toggle" id="settingsToggle" aria-label="Open settings" title="Settings">⚙️</button>
+<header><h1>⚽ 3D COLOR SPRING WHEEL ⚽</h1><div class="sub">COMMENT TO CHOOSE • GIFT TO ENTER</div></header>
+<div class="stage">
+ <div class="wheel-wrap">
+  <div class="rim"><div class="wheel" id="wheel"></div></div>
+  <div class="pointer"></div>
+  <div class="hub"><div class="centerball">⚽</div><div class="spring"></div></div>
+ </div>
+ <section class="glass-board live-board">
+  <div class="glass-title">🔴 LIVE PLAYERS</div>
+  <div class="board-list" id="entries"><div class="empty">Waiting for comments + gifts</div></div>
+ </section>
+ <section class="glass-board win-board">
+  <div class="glass-title">🏆 WIN BOARD</div>
+  <div class="board-list" id="wins"><div class="empty">Winners appear here</div></div>
+ </section>
+</div>
+<section class="controls">
+ <button class="smallbtn" id="reset">↻<br>RESET</button>
+ <button id="spin">⚽ SPIN 30s</button>
+ <button class="smallbtn" id="auto">▶<br>AUTO 10s</button>
+</section>
+<div class="status" id="status">Waiting for LIVE comments and gifts…</div>
+<div class="winner-toast" id="winnerToast">
+ <div class="winner-label">🏆 WINNER! 🏆</div>
+ <div class="winner-name" id="winnerName"></div>
+ <div class="winner-detail" id="winnerDetail"></div>
+</div>
+<div class="settings-drawer" id="settingsDrawer">
+<div class="connection-row">
+<label style="font-size:10px">TikTok LIVE username<input id="liveUsername" placeholder="@your_live_username" autocomplete="off"></label>
+<button id="connectLive">Connect</button><button id="disconnectLive">Stop</button>
+</div>
+<div id="connectionStatus" style="font-size:10px;margin:5px 0;color:#ffe58a">Backend: not connected</div>
+<div class="tts-voice-row"><label style="font-size:10px">Edge TTS voice<select id="ttsVoice"><option value="my-MM-NilarNeural">မြန်မာ – Nilar (Female)</option><option value="my-MM-ThihaNeural">မြန်မာ – Thiha (Male)</option><option value="en-US-AvaNeural">English – Ava</option><option value="en-US-AndrewNeural">English – Andrew</option></select></label><label style="font-size:10px">TTS volume<input id="ttsVolume" type="range" min="0" max="1" step="0.05" value="1"></label></div>
+<button id="showIntro" style="width:100%;margin:5px 0">🎤 Game Show Intro</button>
+<div class="customizer"><details id="featurePanel"><summary>🎨 SEASON • BACKGROUND • MUSIC • TTS • AVATAR • REWARD</summary>
+<div class="theme-row"><button data-theme="default">Pastel</button><button data-theme="thadingyut">သီတင်းကျွတ်</button><button data-theme="tazaungdaing">တန်ဆောင်တိုင်</button><button data-theme="thingyan">သင်္ကြန်</button><button data-theme="christmas">Christmas</button></div>
+<div class="custom-grid">
+<label>Background 1 <input type="color" id="bgColor" value="#ffe9f2"></label><label>Background 2 <input type="color" id="bgColor2" value="#d6b9e9"></label>
+<label>Winner reward gift <input id="rewardGiftName" value="Rose 🌹"></label><label>Reward note <input id="rewardGiftNote" value="Winner reward"></label>
+<label>Music file <input type="file" id="musicFile" accept="audio/*"></label><label>Volume <input type="range" id="musicVolume" min="0" max="1" step="0.05" value="0.25"></label>
+<label>Avatar photo <input type="file" id="avatarFile" accept="image/*"></label><label>Avatar size <input type="range" id="avatarSize" min="40" max="180" value="78"></label>
+<button id="musicToggle">▶ Music Play/Pause</button><button id="ttsToggle">🔊 TTS ON</button><button id="avatarToggle">👤 Avatar OFF</button><button id="rewardWinnerBtn">🎁 Reward latest winner</button></div>
+<p style="font-size:9px;margin:5px 0">Avatar ကို ဖိဆွဲရွှေ့နိုင်သည်။ Winner reward သည် manual မှတ်တမ်းဖြစ်ပြီး platform gift auto-send မဟုတ်ပါ။</p></details></div>
+<details class="demo">
+ <summary>DEMO / TEST LIVE EVENTS (preview only)</summary>
+ <div class="demo-grid">
+  <input id="demoUser" value="Viewer01" aria-label="Username" placeholder="Username">
+  <select id="demoColor"><option>RED</option><option>BLUE</option><option>YELLOW</option><option>GREEN</option><option>PURPLE</option><option>PINK</option><option>ORANGE</option><option>CYAN</option></select>
+  <button id="sendComment">Send Comment</button>
+  <input id="demoGift" value="Rose 🌹" aria-label="Gift name" placeholder="Gift name">
+  <button id="sendGift">Send Gift / Entry</button>
+  <button id="clearPlayers">Clear Players</button>
+ </div>
+</details>
+</div>
+<div class="avatar-overlay" id="avatarOverlay"><div class="avatar-placeholder">👤</div><div class="avatar-tag">LIVE HOST</div></div>
+
+<footer class="footer" id="rule">Spin 1: 1x • Spin 10: random 1x–3x • Spin 20: random 4x–8x • Bonus gift cannot land</footer>
+</main>
+<script>
+(() => {
+'use strict';
+const COLORS=[
+ {key:'RED',name:'Red',hex:'#ff303b',emoji:'🔴'},
+ {key:'BLUE',name:'Blue',hex:'#2382ff',emoji:'🔵'},
+ {key:'YELLOW',name:'Yellow',hex:'#ffe13a',emoji:'🟡'},
+ {key:'GREEN',name:'Green',hex:'#50df43',emoji:'🟢'},
+ {key:'CYAN',name:'Cyan',hex:'#13cdbd',emoji:'🩵'},
+ {key:'PURPLE',name:'Purple',hex:'#803cff',emoji:'🟣'},
+ {key:'PINK',name:'Pink',hex:'#ec3bb8',emoji:'💗'},
+ {key:'ORANGE',name:'Orange',hex:'#ff8528',emoji:'🟠'}
+];
+const SEGMENTS=16;
+const wheel=document.getElementById('wheel'),grid=document.getElementById('colorGrid');
+const entriesEl=document.getElementById('entries'),winsEl=document.getElementById('wins'),statusEl=document.getElementById('status');
+let round=0,rotation=0,spinning=false,auto=false,raf=0;
+const SPIN_MS=30000,AUTO_DELAY=10;
+let autoTick=null,autoRemaining=AUTO_DELAY,winnerToastTimer=null;
+const players=new Map(),winHistory=[];
+let sectors=[];
+const $=id=>document.getElementById(id);
+function randomInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function colorByKey(key){return COLORS.find(c=>c.key===String(key||'').toUpperCase()||c.name.toUpperCase()===String(key||'').toUpperCase())}
+const MESSAGES=['Bonus gift','Thank','Good luck','Next time','Try again','Later','Heart','Ment reply / Replay'];
+function makeSectors(){
+ // Alternating slots. Opposite wedges (8 slots apart) deliberately use different colors.
+ sectors=[];
+ const colorForMultiplier=n=> n===1 ? COLORS[4] : COLORS[((n-1)+(n>4?1:0))%COLORS.length]; // 1x changed to CYAN
+ const colorForMessage=n=> n===1 ? COLORS[0] : (n===5 ? COLORS[4] : COLORS[((n+3)%COLORS.length)]); // Bonus gift changed to RED
+ for(let n=1;n<=8;n++){
+  sectors.push({type:'mult',label:n+'x',value:n,color:colorForMultiplier(n)});
+  const msg=MESSAGES[n-1];
+  sectors.push({type:'message',label:msg,eligible:msg!=='Bonus gift',color:colorForMessage(n)});
+ }
+ // Match the visible wedge colors to the assigned sector colors, with 16 equal slices.
+ const stops=sectors.map((s,i)=>`${s.color.hex} ${i*22.5}deg ${(i+1)*22.5}deg`).join(',');
+ wheel.style.background=`conic-gradient(from -11.25deg,${stops})`;
+}
+function drawWheel(){
+ wheel.innerHTML='';
+ sectors.forEach((s,i)=>{
+  const angle=(i*360/SEGMENTS)*Math.PI/180;
+  const radius=38;
+  const el=document.createElement('div');el.className='sector'+(s.type==='message'?' message':'');
+  el.style.left=(50+radius*Math.sin(angle))+'%';el.style.top=(50-radius*Math.cos(angle))+'%';
+  const label=document.createElement('span');label.className='ball';label.textContent=s.type==='mult'?'⚽':s.label;
+  const mult=document.createElement('span');mult.className='mult';mult.textContent=s.label;
+  el.append(label,mult);el.style.setProperty('--sector-color',s.color.hex);wheel.appendChild(el);
+ });
+}
+function renderBoard(list,element,emptyText,kind){
+ element.innerHTML='';
+ if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=emptyText;element.appendChild(e);return}
+ list.slice(0,12).forEach((p,i)=>{
+  const c=colorByKey(p.color);
+  const row=document.createElement('div');row.className='board-row';row.style.setProperty('--c',c?c.hex:'#8d96c9');
+  const name=document.createElement('strong');name.textContent=(kind==='win'?(i+1)+'. ':'')+p.username;
+  const detail=document.createElement('span');
+  detail.textContent=kind==='win'?(p.outcome||((c?c.emoji+' '+c.name:'—')+' · '+(p.multiplier||1)+'x')):(p.giftName||'No gift')+' ×'+(p.giftCount||0)+' · '+(c?c.name:'No color');
+  row.append(name,detail);element.appendChild(row);
+ });
+}
+function renderPlayers(){renderBoard([...players.values()].sort((a,b)=>b.updated-a.updated),entriesEl,'Waiting for comments + gifts','player')}
+function renderWins(){renderBoard(winHistory,winsEl,'Winners appear here','win')}
+function getPlayer(username){
+ const name=String(username||'Viewer').trim().slice(0,32)||'Viewer';
+ if(!players.has(name))players.set(name,{username:name,color:null,giftName:'',giftCount:0,updated:Date.now()});
+ return players.get(name);
+}
+function handleComment({username,comment}){
+ const raw=String(comment||'').trim().toUpperCase();
+ const found=COLORS.find(c=>new RegExp('(^|[^A-Z])'+c.key+'([^A-Z]|$)').test(raw));
+ if(!found){statusEl.textContent='Color comment not recognized — use RED / BLUE / GREEN etc.';return false}
+ const p=getPlayer(username);p.color=found.key;p.updated=Date.now();renderPlayers();
+ statusEl.textContent=p.username+' selected '+found.name+' ⚽';return true;
+}
+function handleGift({username,giftName,giftCount=1}){
+ const p=getPlayer(username);p.giftName=String(giftName||'Gift').slice(0,35);
+ p.giftCount+=Math.max(1,Number(giftCount)||1);p.updated=Date.now();renderPlayers();
+ statusEl.textContent=p.username+' sent '+p.giftName+' — entry updated';speak(p.username+' ပေးပို့တဲ့ '+p.giftName+' အတွက် ကျေးဇူးတင်ပါတယ်။');return true;
+}
+function setStats(){ /* Timer is intentionally removed from the visible UI. */ }
+function easeOutQuint(t){return 1-Math.pow(1-t,5)}
+function enterFullscreen(){
+ const root=document.documentElement;
+ if(!document.fullscreenElement&&root.requestFullscreen){
+  root.requestFullscreen({navigationUI:'hide'}).then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('portrait').catch(()=>{})}).catch(()=>{});
+ }
+}
+function hideWinnerToast(){ $('winnerToast').classList.remove('show'); }
+function showWinnerToast(winners,landed,multiplier){
+ clearTimeout(winnerToastTimer);
+ const toast=$('winnerToast'),name=$('winnerName'),detail=$('winnerDetail');
+ if(winners.length){
+  name.textContent=winners.map(p=>p.username).join(', ');
+  name.style.color=landed.hex;
+  detail.textContent='⚽ '+landed.name+'  •  '+multiplier+'x  •  '+winners.map(p=>p.giftName).join(', ');
+  detail.style.color=landed.hex;
+  toast.classList.add('show');
+  winnerToastTimer=setTimeout(hideWinnerToast,3000);
+ }
+}
+function stopAuto(){
+ auto=false;clearInterval(autoTick);autoTick=null;autoRemaining=AUTO_DELAY;
+ $('auto').innerHTML='▶<br>AUTO 10s';setStats();
+}
+function startAutoCountdown(){
+ if(!auto||spinning)return;
+ clearInterval(autoTick);autoRemaining=AUTO_DELAY;setStats();
+ $('auto').innerHTML='Ⅱ<br>'+autoRemaining+'s';
+ autoTick=setInterval(()=>{
+  if(!auto||spinning){clearInterval(autoTick);autoTick=null;return}
+  autoRemaining--;setStats();$('auto').innerHTML='Ⅱ<br>'+autoRemaining+'s';
+  if(autoRemaining<=0){clearInterval(autoTick);autoTick=null;spin()}
+ },1000);
+}
+function spin(){
+ if(spinning)return;
+ enterFullscreen();
+ clearInterval(autoTick);autoTick=null;
+ spinning=true;$('spin').disabled=true;
+ speak('ကံစမ်းမဲဘီး စတင်လည်ပါတော့မယ်။ အားလုံး ရင်ခုန်စွာ စောင့်ကြည့်ပေးကြပါ။');
+ const nextSpin=((round)%20)+1;
+ // Spin 1 is fixed at 1x; spins 10 and 20 are milestone multiplier-only spins.
+ let pool;
+ if(nextSpin===1){pool=sectors.map((s,i)=>({s,i})).filter(x=>x.s.type==='mult'&&x.s.value===1);}
+ else if(nextSpin===10){pool=sectors.map((s,i)=>({s,i})).filter(x=>x.s.type==='mult'&&[1,2,3].includes(x.s.value));}
+ else if(nextSpin===20){pool=sectors.map((s,i)=>({s,i})).filter(x=>x.s.type==='mult'&&[4,5,6,7,8].includes(x.s.value));}
+ else {pool=sectors.map((s,i)=>({s,i})).filter(x=>x.s.type==='mult'?x.s.value===1:x.s.eligible);}
+ const picked=pool[randomInt(0,pool.length-1)];
+ const targetIndex=picked.i;
+ const target=(360-targetIndex*360/SEGMENTS+360)%360;
+ const start=rotation,startMod=((start%360)+360)%360;
+ const delta=(target-startMod+360)%360,end=start+360*randomInt(10,14)+delta;
+ const started=performance.now();
+ const entrants=[...players.values()].filter(p=>p.color&&p.giftName&&p.giftCount>0);
+ const entrantNames=new Set(entrants.map(p=>p.username));
+ statusEl.textContent='Spring wheel spinning… 30 seconds';
+ function frame(now){
+  const t=Math.min(1,(now-started)/SPIN_MS),eased=easeOutQuint(t);
+  wheel.style.transform='rotate('+(start+(end-start)*eased)+'deg)';
+  const remain=Math.max(0,Math.ceil((SPIN_MS-(now-started))/1000));
+  if(t<1){statusEl.textContent='Spinning… '+remain+'s';raf=requestAnimationFrame(frame);return}
+  rotation=end;
+  const landed=sectors[targetIndex],matched=landed.type==='mult'?entrants.filter(p=>p.color===landed.color.key):[];
+  round++;
+  statusEl.textContent=landed.type==='mult'?'⚽ '+landed.label+' • '+matched.length+' winner(s)':'✨ '+landed.label+' • message outcome';
+  $('rule').textContent='Spin 1 starts at 1x • Spin 10: random 1x–3x • Spin 20: random 4x–8x • Bonus gift cannot land';
+  matched.forEach(p=>{
+   currentWinner={username:p.username,color:p.color,giftName:p.giftName,multiplier:landed.value,outcome:landed.label};
+   winHistory.unshift({username:p.username,color:p.color,giftName:p.giftName,giftCount:p.giftCount,multiplier:landed.value,outcome:landed.label,updated:Date.now()});
+  });
+  if(winHistory.length>12)winHistory.length=12;
+  renderWins();if(landed.type==='mult')showWinnerToast(matched,landed.color,landed.value);else {hideWinnerToast();}
+  // Consume this round's entrants only; any comments/gifts arriving while spinning stay for next round.
+  entrantNames.forEach(name=>players.delete(name));
+  renderPlayers();
+  spinning=false;$('spin').disabled=false;
+  if(landed.type==='mult'&&matched.length)speak('Winner '+matched.map(p=>p.username).join(', ')+'. '+landed.label);else speak(landed.label);
+  if(auto)startAutoCountdown();
+ }
+ raf=requestAnimationFrame(frame);
+}
+function reset(){
+ if(spinning){cancelAnimationFrame(raf);spinning=false}
+ stopAuto();$('spin').disabled=false;
+ round=0;rotation=0;wheel.style.transform='rotate(0deg)';
+ players.clear();winHistory.length=0;makeSectors();drawWheel();renderPlayers();renderWins();setStats();
+ hideWinnerToast();statusEl.textContent='Reset complete — waiting for LIVE comments and gifts';
+}
+$('spin').addEventListener('click',spin);
+$('reset').addEventListener('click',reset);
+$('auto').addEventListener('click',()=>{
+ enterFullscreen();
+ if(auto){stopAuto();statusEl.textContent='Auto Spring stopped';return}
+ auto=true;$('auto').innerHTML='Ⅱ<br>10s';statusEl.textContent='Auto Spring starts in 10 seconds';startAutoCountdown();
+});
+$('sendComment').addEventListener('click',()=>handleComment({username:$('demoUser').value,comment:$('demoColor').value}));
+$('sendGift').addEventListener('click',()=>handleGift({username:$('demoUser').value,giftName:$('demoGift').value,giftCount:1}));
+$('clearPlayers').addEventListener('click',()=>{players.clear();renderPlayers();statusEl.textContent='Player board cleared'});
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){$('app').style.width='100vw';$('app').style.height='100dvh'}});
+makeSectors();drawWheel();renderPlayers();renderWins();setStats();
+
+
+// V4 customization features
+let ttsEnabled=true,avatarEnabled=false,currentWinner=null,avatarUrl=null,musicUrl=null;
+const bg1=$('bgColor'),bg2=$('bgColor2'),musicInput=$('musicFile'),audio=new Audio(),avatarInput=$('avatarFile'),avatar=$('avatarOverlay');
+function setBg(a,b){$('app').style.background=`radial-gradient(ellipse at 50% 18%,${a} 0,${a} 32%,${b} 100%)`;document.body.style.background=`linear-gradient(135deg,${a},${b})`;}
+const themes={default:['#ffe9f2','#d6b9e9'],thadingyut:['#fff4d4','#f6c7e9'],tazaungdaing:['#fff0b8','#ffcda1'],thingyan:['#c9fff5','#8ddff2'],christmas:['#ffe6e9','#bde9d4']};
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{let c=themes[b.dataset.theme];if(c){bg1.value=c[0];bg2.value=c[1];setBg(c[0],c[1]);statusEl.textContent='Theme selected: '+b.textContent;}}));
+[bg1,bg2].forEach(el=>el.addEventListener('input',()=>setBg(bg1.value,bg2.value)));
+$('musicVolume').addEventListener('input',()=>audio.volume=Number($('musicVolume').value));
+musicInput.addEventListener('change',()=>{let f=musicInput.files[0];if(!f)return;if(musicUrl)URL.revokeObjectURL(musicUrl);musicUrl=URL.createObjectURL(f);audio.src=musicUrl;audio.loop=true;audio.volume=Number($('musicVolume').value);statusEl.textContent='Music ready: '+f.name;});
+$('musicToggle').addEventListener('click',async()=>{if(!audio.src){statusEl.textContent='Choose a music file first';return;}if(audio.paused){try{await audio.play();statusEl.textContent='Music playing';}catch(e){statusEl.textContent='Tap play again to start music';}}else{audio.pause();statusEl.textContent='Music paused';}});
+function speak(t){if(!ttsEnabled||!window.speechSynthesis)return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+$('ttsToggle').addEventListener('click',()=>{ttsEnabled=!ttsEnabled;$('ttsToggle').textContent='🔊 TTS '+(ttsEnabled?'ON':'OFF');if(!ttsEnabled&&window.speechSynthesis)speechSynthesis.cancel();});
+avatarInput.addEventListener('change',()=>{let f=avatarInput.files[0];if(!f)return;if(avatarUrl)URL.revokeObjectURL(avatarUrl);avatarUrl=URL.createObjectURL(f);avatar.innerHTML='<img id="avatarImg" alt="Host avatar"><div class="avatar-tag">LIVE HOST</div>';$('avatarImg').src=avatarUrl;});
+$('avatarSize').addEventListener('input',()=>avatar.style.width=$('avatarSize').value+'px');$('avatarToggle').addEventListener('click',()=>{avatarEnabled=!avatarEnabled;avatar.classList.toggle('active',avatarEnabled);$('avatarToggle').textContent='👤 Avatar '+(avatarEnabled?'ON':'OFF');});
+let drag=null;avatar.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,l:avatar.offsetLeft,t:avatar.offsetTop};avatar.setPointerCapture(e.pointerId);e.preventDefault();});avatar.addEventListener('pointermove',e=>{if(!drag)return;let b=$('app').getBoundingClientRect(),l=drag.l+e.clientX-drag.x,t=drag.t+e.clientY-drag.y;avatar.style.left=Math.max(0,Math.min(b.width-avatar.offsetWidth,l))+'px';avatar.style.top=Math.max(0,Math.min(b.height-avatar.offsetHeight,t))+'px';avatar.style.right='auto';});avatar.addEventListener('pointerup',()=>drag=null);avatar.addEventListener('pointercancel',()=>drag=null);
+$('rewardWinnerBtn').addEventListener('click',()=>{if(!currentWinner){statusEl.textContent='No winner available yet';return;}let gift=$('rewardGiftName').value.trim()||'Gift',note=$('rewardGiftNote').value.trim();statusEl.textContent='Reward recorded for '+currentWinner.username+': '+gift+(note?' • '+note:'')+' (manual send)';window.dispatchEvent(new CustomEvent('springwheel:reward',{detail:{winner:{...currentWinner},gift:gift,note:note}}));speak('Reward for '+currentWinner.username+'. '+gift);});
+
+
+// V5 settings drawer: season controls + demo panel are hidden until the gear is tapped.
+const settingsDrawer=$('settingsDrawer');
+$('settingsToggle').addEventListener('click',()=>settingsDrawer.classList.toggle('open'));
+// Make both side boards draggable by their title bars, preserving their positions within the stage.
+function enableBoardDrag(board){
+ const handle=board.querySelector('.glass-title'); if(!handle)return;
+ handle.addEventListener('pointerdown',e=>{
+  if(e.button!==undefined&&e.button!==0)return;
+  const stage=document.querySelector('.stage'),sr=stage.getBoundingClientRect(),br=board.getBoundingClientRect();
+  board.classList.add('dragging');board.style.left=(br.left-sr.left)+'px';board.style.top=(br.top-sr.top)+'px';board.style.right='auto';board.style.bottom='auto';
+  const dx=e.clientX-br.left,dy=e.clientY-br.top;handle.setPointerCapture(e.pointerId);e.preventDefault();
+  const move=ev=>{const x=Math.max(0,Math.min(sr.width-board.offsetWidth,ev.clientX-sr.left-dx));const y=Math.max(0,Math.min(sr.height-board.offsetHeight,ev.clientY-sr.top-dy));board.style.left=x+'px';board.style.top=y+'px';};
+  const up=()=>{board.classList.remove('dragging');handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',up);handle.removeEventListener('pointercancel',up);};
+  handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',up);handle.addEventListener('pointercancel',up);
+ });
+}
+enableBoardDrag(document.querySelector('.live-board'));enableBoardDrag(document.querySelector('.win-board'));
+
+// Edge TTS is generated by the local Python service. Audio playback ducks the background music.
+let edgeTtsEnabled=true,ttsQueue=Promise.resolve(),musicBaseVolume=Number($('musicVolume').value||0.25);
+const edgeTtsAudio=new Audio();edgeTtsAudio.preload='auto';
+function speak(text){
+ if(!ttsEnabled||!edgeTtsEnabled||!text)return;
+ ttsQueue=ttsQueue.then(async()=>{
+  const oldVol=audio.volume;const duck=Math.min(oldVol,0.06);audio.volume=duck;
+  try{
+   const response=await fetch('/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:String(text).slice(0,450),voice:$('ttsVoice')?.value||'my-MM-NilarNeural'})});
+   if(!response.ok)throw new Error('Edge TTS service unavailable');
+   const blob=await response.blob(),url=URL.createObjectURL(blob);edgeTtsAudio.src=url;edgeTtsAudio.volume=Number($('ttsVolume')?.value||1);
+   await new Promise(resolve=>{edgeTtsAudio.onended=resolve;edgeTtsAudio.onerror=resolve;edgeTtsAudio.play().catch(resolve);});URL.revokeObjectURL(url);
+  }catch(err){statusEl.textContent='Edge TTS: start the Python backend to enable voice';console.warn(err);}
+  finally{audio.volume=oldVol;}
+ });
+ return ttsQueue;
+}
+$('musicVolume').addEventListener('input',()=>{musicBaseVolume=Number($('musicVolume').value);if(edgeTtsAudio.paused)audio.volume=musicBaseVolume;});
+$('showIntro').addEventListener('click',()=>speak('မင်္ဂလာပါ။ 3D Color Spring Wheel Game Show မှ ကြိုဆိုပါတယ်။ အားလုံး အဆင်သင့်ဖြစ်ပြီလား။ ကံစမ်းကြရအောင်။'));
+// Replace the earlier browser speech toggle behavior with the Edge TTS switch.
+$('ttsToggle').addEventListener('click',()=>{edgeTtsEnabled=!edgeTtsEnabled;$('ttsToggle').textContent='🔊 Edge TTS '+(edgeTtsEnabled?'ON':'OFF');});
+
+// Local TikTok bridge: Python service forwards real LIVE events to this page over WebSocket.
+let liveSocket=null;
+function setConnectionStatus(t){$('connectionStatus').textContent=t;}
+function connectEventSocket(){
+ if(liveSocket&&liveSocket.readyState===WebSocket.OPEN)return;
+ const proto=location.protocol==='https:'?'wss':'ws';liveSocket=new WebSocket(`${proto}://${location.host}/ws`);
+ liveSocket.onopen=()=>{setConnectionStatus('Backend connected • waiting for TikTok LIVE');if(window.springWheelHeartbeat)clearInterval(window.springWheelHeartbeat);window.springWheelHeartbeat=setInterval(()=>{if(liveSocket&&liveSocket.readyState===WebSocket.OPEN)liveSocket.send('ping');},30000);};
+ liveSocket.onclose=()=>{if(window.springWheelHeartbeat)clearInterval(window.springWheelHeartbeat);setConnectionStatus('Backend disconnected • reconnecting…');setTimeout(connectEventSocket,5000);};
+ liveSocket.onerror=()=>setConnectionStatus('Cannot reach Render backend');
+ liveSocket.onmessage=ev=>{let d;try{d=JSON.parse(ev.data)}catch{return;}
+  if(d.type==='status'){setConnectionStatus(d.message);return;}
+  if(d.type==='comment'){handleComment({username:d.username,comment:d.comment});}
+  if(d.type==='gift'){handleGift({username:d.username,giftName:d.giftName,giftCount:d.giftCount||1});}
+ };
+}
+$('connectLive').addEventListener('click',async()=>{
+ connectEventSocket();const username=$('liveUsername').value.trim().replace(/^@/,'');if(!username){setConnectionStatus('TikTok username ထည့်ပါ');return;}
+ try{const r=await fetch('/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username})});const d=await r.json();setConnectionStatus(d.message||'Connect request sent');}
+ catch(e){setConnectionStatus('Cloud backend မရနိုင်သေးပါ။ Render deploy status စစ်ပါ။');}
+});
+$('disconnectLive').addEventListener('click',async()=>{try{await fetch('/disconnect',{method:'POST'});setConnectionStatus('TikTok LIVE disconnected');}catch(e){setConnectionStatus('Backend not available');}});
+connectEventSocket();
+
+/*
+ SHStream event bridge (must be connected in SHStream's event/action settings):
+ window.SpringWheel.onComment({username:"Viewer", comment:"BLUE"});
+ window.SpringWheel.onGift({username:"Viewer", giftName:"Rose", giftCount:1});
+ window.SpringWheel.spin();
+ The browser page does not independently log into TikTok or read LIVE events.
+*/
+window.SpringWheel={
+ onComment:handleComment,
+ onGift:handleGift,
+ spin,
+ startAuto(){if(!auto){auto=true;startAutoCountdown()}},
+ stopAuto,
+ setColor(color){const c=colorByKey(color);if(!c)return false;selectedColor=c.key;drawColorButtons();return true},
+ getPlayers(){return [...players.values()].map(p=>({...p}))},
+ getWinners(){return winHistory.map(p=>({...p}))},rewardLatest(){ $('rewardWinnerBtn').click(); },speak,setTTS(enabled){ttsEnabled=!!enabled;}
+};
+})();
+</script>
+</body>
+</html>

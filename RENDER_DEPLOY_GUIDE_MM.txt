@@ -1,0 +1,39 @@
+SPRING WHEEL V5 — RENDER DEPLOYMENT
+====================================
+
+ဒီ package ကို Render Web Service အဖြစ် deploy လုပ်ရန် ပြင်ဆင်ထားသည်။
+
+ဖိုင်များ
+- server.py: FastAPI + Edge TTS + TikTok LIVE bridge
+- tiktok_live_spring_wheel_16color_v2.html: Game UI
+- requirements.txt: Python dependencies
+- .python-version: Python 3.11.11 (Render build runtime)
+- render.yaml: Render Blueprint (Starter paid plan; always-on)
+
+DEPLOY (ဖုန်း Browser မှလည်း လုပ်နိုင်သည်)
+1. ZIP ကို Extract လုပ်ပါ။
+2. GitHub တွင် repository အသစ်တစ်ခု ဖန်တီးပါ။
+3. ဒီဖိုင်အားလုံးကို repository root ထဲ Upload လုပ်ပြီး commit လုပ်ပါ။ .python-version ကိုပါ ထည့်ပါ။
+4. https://dashboard.render.com/ သို့ဝင်ပါ။
+5. New > Blueprint ကိုရွေးပြီး GitHub repository ကိုချိတ်ပါ။
+6. render.yaml ကိုဖတ်ပြီး Spring Wheel service ကို create လုပ်ပါ။
+7. Deploy ပြီးပါက Render ကပေးသော https://....onrender.com URL ကိုဖွင့်ပါ။
+8. Settings ထဲတွင် TikTok LIVE username ထည့်ပြီး Connect လုပ်ပါ။
+
+Manual Web Service လုပ်လိုပါက
+- Runtime: Python 3
+- Build Command: pip install -r requirements.txt
+- Start Command: uvicorn server:app --host 0.0.0.0 --port $PORT
+- Health Check Path: /healthz
+- Instance plan: Starter သို့မဟုတ် ပိုမြင့်သော paid plan (မအိပ်စေလိုပါက)
+
+SLEEP / ALWAYS-ON
+- Render Free Web Service သည် 15 မိနစ် inbound HTTP request သို့မဟုတ် inbound WebSocket message မရှိလျှင် spin down ဖြစ်သည်။
+- ဒီ Game က Browser မှာဖွင့်ထားချိန် WebSocket ping ကို 30 စက္ကန့်တစ်ကြိမ် ပို့သည်။ Free service ကို ဖွင့်ထားသော browser session ရှိနေချိန် active ထားရန် အထောက်အကူဖြစ်သည်။
+- သို့သော် browser ပိတ်ထားလျှင် ping မရှိတော့ပါ။ Free plan ကို အမြဲနိုးနေစေရန် အာမမခံနိုင်ပါ။
+- အမြဲတမ်း run နေစေရန် render.yaml တွင် plan: starter သတ်မှတ်ထားသည်။ Paid instance များသည် idle ဖြစ်သော်လည်း spin down မဖြစ်ပါ။
+
+မှတ်ချက်
+- TikTokLive သည် unofficial third-party library ဖြစ်ပြီး TikTok protocol ပြောင်းလဲမှုကြောင့် တစ်ခါတစ်ရံ မချိတ်နိုင်ပါ။ Password သို့မဟုတ် session cookie မထည့်ပါနှင့်။
+- Edge TTS အတွက် Internet လိုအပ်သည်။
+- Render Free filesystem သည် ephemeral ဖြစ်သည်။ ဒီ app က TTS MP3 ကို temporary file အဖြစ်သာ ဖန်တီးပြီး ပြီးလျှင်ဖျက်သည်။

@@ -1,0 +1,5 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+edge-tts>=7.0
+TikTokLive>=6.6.6,<7
+pydantic>=2.8,<3
