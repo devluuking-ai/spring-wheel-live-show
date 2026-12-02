@@ -8,7 +8,7 @@ SPRING WHEEL V5 — RENDER DEPLOYMENT
 - tiktok_live_spring_wheel_16color_v2.html: Game UI
 - requirements.txt: Python dependencies
 - .python-version: Python 3.11.11 (Render build runtime)
-- render.yaml: Render Blueprint (Starter paid plan; always-on)
+- render.yaml: Render Blueprint (Free plan; 15 မိနစ် idle ဖြစ်လျှင် spin down)
 
 DEPLOY (ဖုန်း Browser မှလည်း လုပ်နိုင်သည်)
 1. ZIP ကို Extract လုပ်ပါ။
@@ -25,13 +25,13 @@ Manual Web Service လုပ်လိုပါက
 - Build Command: pip install -r requirements.txt
 - Start Command: uvicorn server:app --host 0.0.0.0 --port $PORT
 - Health Check Path: /healthz
-- Instance plan: Starter သို့မဟုတ် ပိုမြင့်သော paid plan (မအိပ်စေလိုပါက)
+- Instance plan: Free (မအိပ်စေလိုပါက paid plan သို့ upgrade လုပ်နိုင်သည်)
 
 SLEEP / ALWAYS-ON
 - Render Free Web Service သည် 15 မိနစ် inbound HTTP request သို့မဟုတ် inbound WebSocket message မရှိလျှင် spin down ဖြစ်သည်။
 - ဒီ Game က Browser မှာဖွင့်ထားချိန် WebSocket ping ကို 30 စက္ကန့်တစ်ကြိမ် ပို့သည်။ Free service ကို ဖွင့်ထားသော browser session ရှိနေချိန် active ထားရန် အထောက်အကူဖြစ်သည်။
 - သို့သော် browser ပိတ်ထားလျှင် ping မရှိတော့ပါ။ Free plan ကို အမြဲနိုးနေစေရန် အာမမခံနိုင်ပါ။
-- အမြဲတမ်း run နေစေရန် render.yaml တွင် plan: starter သတ်မှတ်ထားသည်။ Paid instance များသည် idle ဖြစ်သော်လည်း spin down မဖြစ်ပါ။
+- render.yaml တွင် plan: free သတ်မှတ်ထားသည်။ အမြဲတမ်း run နေစေလိုပါက paid plan သို့ upgrade လုပ်ပါ — paid instance များသည် idle ဖြစ်သော်လည်း spin down မဖြစ်ပါ။
 
 မှတ်ချက်
 - TikTokLive သည် unofficial third-party library ဖြစ်ပြီး TikTok protocol ပြောင်းလဲမှုကြောင့် တစ်ခါတစ်ရံ မချိတ်နိုင်ပါ။ Password သို့မဟုတ် session cookie မထည့်ပါနှင့်။
