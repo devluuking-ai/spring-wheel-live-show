@@ -40,7 +40,7 @@ h1{font-size:clamp(15px,4.1vw,25px);line-height:1.06;margin:1px 0 2px;color:#ffe
 .board-row strong{font-size:clamp(7px,1.9vw,10px);white-space:normal;overflow-wrap:anywhere}
 .board-row span{color:#f9e9ad;overflow-wrap:anywhere}
 .empty{font-size:clamp(7px,1.7vw,9px);color:#d4dcff;text-align:center;line-height:1.3}
-.controls{display:grid;grid-template-columns:.8fr 1.5fr .8fr;gap:6px;flex:0 0 auto}
+.controls{display:grid;grid-template-columns:.7fr 1.4fr .7fr .7fr;gap:6px;flex:0 0 auto}
 button{font:inherit;color:#fff;border:1px solid #9ba5ff;border-radius:9px;background:linear-gradient(145deg,#bc79dc,#8654b9);font-weight:900;cursor:pointer;box-shadow:0 3px 0 #100c3d,0 5px 9px #0006;padding:6px 3px;min-width:0}
 button:disabled{opacity:.55;cursor:wait}
 #spin{font-size:clamp(15px,4.3vw,24px);background:linear-gradient(#ff8bb6,#e74685 65%,#a92c64);border:2px solid #ffc2a5;box-shadow:0 4px 0 #760020,0 0 13px #ff4b73aa}
@@ -121,6 +121,7 @@ button:disabled{opacity:.55;cursor:wait}
  <button class="smallbtn" id="reset">↻<br>RESET</button>
  <button id="spin">⚽ SPIN 30s</button>
  <button class="smallbtn" id="auto">▶<br>AUTO 10s</button>
+ <button class="smallbtn" id="fullscreenBtn">⛶<br>FULL</button>
 </section>
 <div class="status" id="status">Waiting for LIVE comments and gifts…</div>
 <div class="winner-toast" id="winnerToast">
@@ -251,6 +252,10 @@ function enterFullscreen(){
   root.requestFullscreen({navigationUI:'hide'}).then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('portrait').catch(()=>{})}).catch(()=>{});
  }
 }
+function toggleFullscreen(){
+ if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
+ else{enterFullscreen()}
+}
 function hideWinnerToast(){ $('winnerToast').classList.remove('show'); }
 function showWinnerToast(winners,landed,multiplier){
  clearTimeout(winnerToastTimer);
@@ -342,7 +347,8 @@ $('auto').addEventListener('click',()=>{
 $('sendComment').addEventListener('click',()=>handleComment({username:$('demoUser').value,comment:$('demoColor').value}));
 $('sendGift').addEventListener('click',()=>handleGift({username:$('demoUser').value,giftName:$('demoGift').value,giftCount:1}));
 $('clearPlayers').addEventListener('click',()=>{players.clear();renderPlayers();statusEl.textContent='Player board cleared'});
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){$('app').style.width='100vw';$('app').style.height='100dvh'}});
+$('fullscreenBtn').addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){$('app').style.width='100vw';$('app').style.height='100dvh'}$('fullscreenBtn').innerHTML=document.fullscreenElement?'✕<br>EXIT':'⛶<br>FULL'});
 makeSectors();drawWheel();renderPlayers();renderWins();setStats();
 
 
